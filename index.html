@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación - Asistente Virtual Mari</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #121212;
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1a1a2e, #16213e);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(106, 17, 203, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #a0a0e0;
+        }
+        
+        .robot-icon {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 8rem;
+            opacity: 0.2;
+            color: #6a11cb;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: rgba(30, 30, 50, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(106, 17, 203, 0.3);
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #6a11cb;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 15px;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #2575fc;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: rgba(40, 40, 70, 0.8);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+            border-left: 4px solid #2575fc;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        .card h3 {
+            color: #6a11cb;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .tool {
+            background: rgba(40, 40, 70, 0.8);
+            width: 180px;
+            height: 180px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .tool:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        .tool i {
+            font-size: 3rem;
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .applications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .app {
+            background: rgba(40, 40, 70, 0.8);
+            width: 180px;
+            height: 180px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .app:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        .app i {
+            font-size: 3rem;
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .faq-container {
+            margin-top: 2rem;
+        }
+        
+        .faq {
+            background: rgba(40, 40, 70, 0.8);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #2575fc;
+        }
+        
+        .faq h3 {
+            color: #6a11cb;
+            margin-bottom: 1rem;
+        }
+        
+        .image-placeholder {
+            background: linear-gradient(to right, #1a1a2e, #16213e);
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #6a11cb;
+            font-size: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        footer {
+            background: linear-gradient(to right, #1a1a2e, #16213e);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .robot-icon {
+                display: none;
+            }
+        }
+        
+        .highlight {
+            color: #6a11cb;
+            font-weight: bold;
+        }
+        
+        .quote {
+            font-style: italic;
+            border-left: 4px solid #2575fc;
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+            color: #a0a0e0;
+        }
+        
+        .university-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(40, 40, 70, 0.8);
+            border-radius: 10px;
+        }
+        
+        .university-logo {
+            font-size: 3rem;
+            color: #6a11cb;
+        }
+        
+        .university-name {
+            text-align: right;
+            font-weight: bold;
+            color: #2575fc;
+        }
+        
+        .image-row {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .image-item {
+            text-align: center;
+            margin: 1rem;
+            max-width: 300px;
+        }
+        
+        .image-item img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .image-caption {
+            margin-top: 0.5rem;
+            font-style: italic;
+            color: #a0a0e0;
+        }
+        
+        .main-image {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .main-image img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .tool-image {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .tool-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .language-image {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .language-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Universidad de Panamá</h1>
+            <p class="subtitle">Extensión de Arraijan</p>
+            <div class="robot-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="university-header">
+            <div class="image-row">
+                <div class="image-item">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYPHBSvMG20gZZD9Wex1RNejz4nMb76ONk2Q&s" alt="Logo 1" style="width: 80px; height: 80px;">
+                    <div class="image-caption">Logo Universidad</div>
+                </div>
+                <div class="image-item">
+                    <img src="https://cruazuero.up.ac.pa/crua/img/logo/informatica.jpg" alt="Logo 2" style="width: 80px; height: 80px;">
+                    <div class="image-caption">Extensión Arraiján</div>
+                </div>
+            </div>
+            <div class="university-name">
+                Dia de Programador<br>Projectos
+            </div>
+        </div>
+        
+        <section id="Asistente Virtual “Mari">
+            <h2><i class="fas fa-info-circle"></i> Asistente Virtual “Mari</h2>
+            <p>El presente documento describe el desarrollo de Mari, un asistente virtual implementado en Python con fines académicos. Este proyecto fue concebido como una herramienta interactiva para responder preguntas básicas, ejecutar tareas sencillas y servir como modelo de estudio sobre inteligencia artificial y procesamiento de lenguaje natural.</p>
+            
+            <div class="main-image">
+                <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Robot de ejemplo">
+                <div class="image-caption">FOTOGRAFÍA DEL ROBOT: AÚN NO CONFIRMADA</div>
+            </div>
+        </section>
+        
+        <section id="objetivos">
+            <h2><i class="fas fa-bullseye"></i> Objetivos del Proyecto</h2>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Desarrollo</h3>
+                    <p>Desarrollar un asistente virtual funcional en Python.</p>
+                </div>
+                <div class="card">
+                    <h3>Integración</h3>
+                    <p>Integrar componentes básicos de interacción por texto y/o voz.</p>
+                </div>
+                <div class="card">
+                    <h3>Arquitectura</h3>
+                    <p>Mostrar la arquitectura modular del sistema.</p>
+                </div>
+                <div class="card">
+                    <h3>Documentación</h3>
+                    <p>Documentar el proceso de construcción y las decisiones tomadas.</p>
+                </div>
+            </div>
+            
+            <div class="quote">
+                "Motivar a los estudiantes a integrarse al mundo de la informática"
+            </div>
+        </section>
+        
+        <section id="herramientas">
+            <h2><i class="fas fa-tools"></i> Herramientas Utilizadas</h2>
+            
+            <div class="tools">
+                <div class="tool">
+                    <i class="fas fa-code"></i>
+                    <p>Visual Studio Code</p>
+                </div>
+                <div class="tool">
+                    <i class="fab fa-python"></i>
+                    <p>Python 3</p>
+                </div>
+                <div class="tool">
+                    <i class="fas fa-terminal"></i>
+                    <p>Terminal</p>
+                </div>
+            </div>
+            
+            <h3>Herramienta Principal</h3>
+            <div class="tool-image">
+                <img src="https://code.visualstudio.com/assets/images/code-stable.png" alt="Visual Studio Code">
+                <div class="image-caption">Visual Studio Code - Entorno de desarrollo</div>
+            </div>
+            
+            <h3>Justificación de Visual Studio Code</h3>
+            <ul>
+                <li><span class="highlight">Compatibilidad con Python:</span> Visual Studio Code ofrece soporte completo para Python mediante extensiones oficiales.</li>
+                <li><span class="highlight">Facilidad de depuración:</span> Permite ejecutar el código paso a paso y detectar errores con facilidad.</li>
+                <li><span class="highlight">Extensiones y personalización:</span> Existen múltiples extensiones disponibles para mejorar la productividad (ejemplo: Python, Jupyter, Pylance).</li>
+                <li><span class="highlight">Entorno ligero:</span> Comparado con otros IDEs más pesados, Visual Studio Code es rápido y consume menos recursos.</li>
+                <li><span class="highlight">Terminal integrada:</span> Facilita la ejecución directa de scripts de Python sin necesidad de salir del entorno.</li>
+            </ul>
+            
+            <h3>Lenguaje Utilizado</h3>
+            <div class="language-image">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1869px-Python-logo-notext.svg.png" alt="Python Logo">
+                <div class="image-caption">Python - Lenguaje de programación</div>
+            </div>
+            
+            <h3>Librerías de Python utilizadas</h3>
+            <div class="card-container">
+                <div class="card">
+                    <h3>pyttsx3</h3>
+                    <p>Síntesis de voz</p>
+                </div>
+                <div class="card">
+                    <h3>speech_recognition</h3>
+                    <p>Reconocimiento de voz</p>
+                </div>
+                <div class="card">
+                    <h3>datetime</h3>
+                    <p>Manejo de fecha y hora</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="componentes">
+            <h2><i class="fas fa-cogs"></i> Componentes Principales de Mari</h2>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Interfaz de Usuario</h3>
+                    <p>Entrada: preguntas escritas por el usuario en consola o reconocimiento de voz.</p>
+                    <p>Salida: respuestas en texto (con posibilidad de sintetizar voz).</p>
+                </div>
+                <div class="card">
+                    <h3>Procesamiento de Lenguaje</h3>
+                    <p>Identifica las intenciones del usuario.</p>
+                    <p>Compara la entrada con un conjunto de patrones y posibles respuestas.</p>
+                </div>
+                <div class="card">
+                    <h3>Base de Conocimientos</h3>
+                    <p>Conjunto de preguntas frecuentes y sus respuestas predefinidas.</p>
+                </div>
+                <div class="card">
+                    <h3>Motor de Ejecución</h3>
+                    <p>Decide qué acción realizar según la intención detectada.</p>
+                    <p>Ejemplos: mostrar la hora, dar una definición.</p>
+                </div>
+                <div class="card">
+                    <h3>Módulo de Voz (opcional)</h3>
+                    <p>Uso de librerías como pyttsx3 para la síntesis de voz.</p>
+                    <p>Posible integración con speech_recognition para entrada por voz.</p>
+                </div>
+            </div>
+            
+            <div class="main-image">
+                <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Robot de ejemplo">
+                <div class="image-caption">FOTOGRAFÍA DEL ROBOT: AÚN NO CONFIRMADA</div>
+            </div>
+        </section>
+        
+        <section id="preguntas">
+            <h2><i class="fas fa-question-circle"></i> Preguntas sobre el Proyecto</h2>
+            
+            <div class="faq-container">
+                <div class="faq">
+                    <h3>¿Cómo fue hecho Mari?</h3>
+                    <p>Mari fue desarrollada en Python utilizando programación modular. Se inició con un conjunto de funciones básicas que responden a comandos predefinidos. Posteriormente, se integraron librerías de voz para mejorar la interacción.</p>
+                </div>
+                
+                <div class="faq">
+                    <h3>¿Por qué escogieron Python como lenguaje de programación?</h3>
+                    <p>Python fue elegido porque es un lenguaje versátil, con gran cantidad de librerías para inteligencia artificial, procesamiento de lenguaje natural y manejo de voz. Además, su sintaxis sencilla facilita el aprendizaje y la implementación en un entorno académico.</p>
+                </div>
+                
+                <div class="faq">
+                    <h3>¿Qué herramienta principal usaron para desarrollar a Mari?</h3>
+                    <p>Se utilizó Visual Studio Code como entorno de desarrollo integrado (IDE), debido a su compatibilidad con Python, facilidad de depuración y extensiones útiles como Pylance y Jupyter.</p>
+                </div>
+                
+                <div class="faq">
+                    <h3>¿Cómo se construyó Mari?</h3>
+                    <p>Se desarrolló de manera modular en Python. Se inició con funciones básicas para responder preguntas simples y luego se añadieron librerías como pyttsx3 y speech_recognition para la interacción por voz.</p>
+                </div>
+                
+                <div class="faq">
+                    <h3>¿Qué limitaciones tiene Mari actualmente?</h3>
+                    <p>Mari no comprende lenguaje natural avanzado, su conocimiento depende de respuestas programadas manualmente y algunas funciones requieren conexión a internet.</p>
+                </div>
+                
+                <div class="faq">
+                    <h3>¿Cómo se podría mejorar Mari en el futuro?</h3>
+                    <p>Podría mejorarse integrando modelos de lenguaje más avanzados como <span class="highlight">spaCy</span> o <span class="highlight">transformers</span>, ampliando la base de datos de respuestas dinámicas y desarrollando una interfaz gráfica amigable para facilitar su uso.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="conclusion">
+            <h2><i class="fas fa-check-circle"></i> Conclusión</h2>
+            <p>El asistente virtual <span class="highlight">Mari</span> demuestra que es posible construir un sistema interactivo funcional utilizando Python y librerías de uso libre. Aunque presenta limitaciones en comparación con asistentes comerciales, cumple el objetivo de servir como práctica universitaria y como introducción a la inteligencia artificial aplicada en asistentes virtuales.</p>
+        </section>
+        
+        <section id="multimedia">
+            <h2><i class="fas fa-desktop"></i> Documentación del Sitio Web de Multimedia</h2>
+            
+            <h3>Información General</h3>
+            <ul>
+                <li><span class="highlight">Nombre del proyecto:</span> Sitio Web de Multimedia</li>
+                <li><span class="highlight">Programador:</span> Raphael Hernández</li>
+                <li><span class="highlight">Entorno de desarrollo:</span> Visual Studio Code</li>
+                <li><span class="highlight">Lenguajes utilizados:</span> HTML5 para la estructura de la página, CSS3 para el diseño y estilo visual</li>
+                <li><span class="highlight">Paleta de colores:</span> Morado (principal), Blanco (secundario), Azul (complementario)</li>
+            </ul>
+            
+            <h3>Objetivo del Sitio</h3>
+            <p>El objetivo del sitio web es presentar información sobre multimedia de manera clara, visual y atractiva, aprovechando recursos gráficos y textuales para que los usuarios comprendan qué es la multimedia y cómo influye en el mundo digital.</p>
+            
+            <h3>Estructura del Proyecto</h3>
+            <div class="card-container">
+                <div class="card">
+                    <h3>HTML</h3>
+                    <p>Organiza la información en secciones (encabezado, menú, cuerpo, pie de página).</p>
+                </div>
+                <div class="card">
+                    <h3>CSS</h3>
+                    <p>Define el diseño, colores, tipografías, márgenes, espaciados y adaptabilidad a diferentes pantallas.</p>
+                </div>
+            </div>
+            
+            <h3>Secciones principales:</h3>
+            <ol>
+                <li>Encabezado: con el logotipo y menú de navegación.</li>
+                <li>Cuerpo del sitio: Definición de multimedia, ejemplos de imágenes, videos y audios, importancia de la multimedia en la tecnología.</li>
+                <li>Pie de página: créditos del autor (Raphael Hernández) y derechos reservados.</li>
+            </ol>
+            
+            <h3>Estilo Visual</h3>
+            <ul>
+                <li>Diseño minimalista con enfoque en la combinación morado--blanco--azul.</li>
+                <li>Tipografía clara para facilitar la lectura.</li>
+                <li>Diseño adaptable (responsive) para dispositivos móviles y computadoras.</li>
+            </ul>
+            
+            <h3>Herramientas Usadas</h3>
+            <ul>
+                <li>Visual Studio Code: para la programación del HTML y CSS.</li>
+                <li>Extensiones útiles: Live Server (visualización en tiempo real), Prettier (formato del código).</li>
+            </ul>
+            
+            <h3>Créditos</h3>
+            <ul>
+                <li>Desarrollador: Raphael Hernández</li>
+                <li>Tecnologías: HTML5 y CSS3</li>
+                <li>Entorno de desarrollo: Visual Studio Code</li>
+                <li>Fecha de creación: 2025</li>
+            </ul>
+        </section>
+        
+        <section id="realidad-virtual">
+            <h2><i class="fas fa-vr-cardboard"></i> Realidad Virtual</h2>
+            
+            <h3>¿Qué es la Realidad Virtual (RV)?</h3>
+            <p>Es una tecnología que crea un entorno digital simulado en el que puedes sumergirte por completo. A través de un casco o gafas especiales, la RV engaña a tus sentidos para hacerte sentir que estás físicamente en otro lugar, ya sea real o imaginario.</p>
+            
+            <div class="main-image">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Realidad Virtual">
+                <div class="image-caption">Experiencia de Realidad Virtual</div>
+            </div>
+            
+            <h3>¿Cómo Funciona?</h3>
+            <p>La magia de la RV se basa en tres componentes clave:</p>
+            <ul>
+                <li><span class="highlight">Casco o Gafas (HMD):</span> Dos pantallas de alta resolución (una para cada ojo) que bloquean el mundo exterior y crean una imagen 3D estereoscópica.</li>
+                <li><span class="highlight">Seguimiento de Movimiento:</span> Sensores que rastrean los movimientos de tu cabeza y cuerpo, permitiéndote mirar y moverte dentro del mundo virtual de forma natural.</li>
+                <li><span class="highlight">Controladores:</span> Dispositivos que sostienes en tus manos y que se convierten en tus manos virtuales, permitiéndote tocar, agarrar e interactuar con objetos.</li>
+            </ul>
+            
+            <h3>Un Universo de Aplicaciones</h3>
+            <p>La Realidad Virtual es mucho más que videojuegos. Está transformando industrias enteras:</p>
+            
+            <div class="applications">
+                <div class="app">
+                    <i class="fas fa-user-md"></i>
+                    <p>Medicina</p>
+                </div>
+                <div class="app">
+                    <i class="fas fa-graduation-cap"></i>
+                    <p>Educación</p>
+                </div>
+                <div class="app">
+                    <i class="fas fa-hard-hat"></i>
+                    <p>Arquitectura</p>
+                </div>
+                <div class="app">
+                    <i class="fas fa-gamepad"></i>
+                    <p>Entretenimiento</p>
+                </div>
+                <div class="app">
+                    <i class="fas fa-plane"></i>
+                    <p>Formación Profesional</p>
+                </div>
+            </div>
+            
+            <h3>El Futuro es Ahora</h3>
+            <p>La tecnología de RV avanza rápidamente. Lo que viene:</p>
+            <ul>
+                <li>Dispositivos más ligeros, cómodos y sin cables.</li>
+                <li>Gráficos ultra realistas, casi indistinguibles de la realidad.</li>
+                <li>Interacción más natural usando solo tus manos (sin controles).</li>
+                <li>Espacios virtuales compartidos (el Metaverso) para socializar, trabajar y jugar.</li>
+            </ul>
+            
+            <div class="quote">
+                La Realidad Virtual cambia la forma en que interactuamos con la información. En lugar de ver una pantalla, <span class="highlight">vives la experiencia</span>.
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <h3>Aprende haciendo</h3>
+                    <p>Practica habilidades en un entorno seguro.</p>
+                </div>
+                <div class="card">
+                    <h3>Viaja sin moverte</h3>
+                    <p>Visita lugares lejanos desde tu casa.</p>
+                </div>
+                <div class="card">
+                    <h3>Empatiza</h3>
+                    <p>Ponte en el lugar de otra persona para entender su perspectiva.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="hologramas">
+            <h2><i class="fas fa-hockey-puck"></i> Hologramas</h2>
+            
+            <h3>Introducción</h3>
+            <p>Los hologramas son imágenes tridimensionales que permiten visualizar objetos desde diferentes ángulos sin necesidad de lentes especiales. Su desarrollo ha revolucionado diversas áreas, como la visualización de datos, la educación y el entretenimiento.</p>
+            
+            <div class="main-image">
+                <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Hologramas">
+                <div class="image-caption">Ejemplo de holograma</div>
+            </div>
+            
+            <h3>Historia de los Hologramas</h3>
+            <p>El concepto de holografía fue introducido en 1947 por el físico <span class="highlight">Dennis Gabor</span>, quien buscaba mejorar la resolución de los microscopios electrónicos. Sin embargo, la tecnología adecuada para crear hologramas no estuvo disponible hasta la invención del láser en 1960. Desde entonces, la holografía ha evolucionado y ha encontrado aplicaciones en múltiples campos.</p>
+            
+            <h3>¿Qué es un Holograma?</h3>
+            <p>Un holograma es una representación visual que captura la forma, el tamaño y la profundidad de un objeto. A diferencia de las imágenes bidimensionales, los hologramas ofrecen una experiencia tridimensional.</p>
+            
+            <h3>Tipos de Holograma</h3>
+            <div class="card-container">
+                <div class="card">
+                    <h3>Hologramas de Transmisión</h3>
+                    <p>Se visualizan mediante luz coherente, como la de un láser.</p>
+                </div>
+                <div class="card">
+                    <h3>Hologramas de Reflexión</h3>
+                    <p>Se observan desde un ángulo específico, reflejando la luz.</p>
+                </div>
+                <div class="card">
+                    <h3>Hologramas de Proyección</h3>
+                    <p>Se crean mediante la proyección de imágenes en un medio que permite la visualización tridimensional.</p>
+                </div>
+            </div>
+            
+            <h3>Funcionamiento de los Hologramas</h3>
+            <p>Los hologramas se crean a través de un proceso que incluye:</p>
+            <ol>
+                <li><span class="highlight">Iluminación:</span> Un láser ilumina el objeto.</li>
+                <li><span class="highlight">Interferencia:</span> La luz reflejada del objeto se mezcla con la luz de referencia, formando un patrón de interferencia.</li>
+                <li><span class="highlight">Registro:</span> Este patrón se graba en un material fotosensible, que captura la información.</li>
+            </ol>
+            
+            <h3>Creación de un Holograma</h3>
+            <h4>Materiales Necesarios</h4>
+            <ul>
+                <li><span class="highlight">Base de soporte:</span> Estructura para sostener el holograma.</li>
+                <li><span class="highlight">Espejo:</span> Para reflejar la imagen y crear el efecto tridimensional.</li>
+                <li><span class="highlight">Pintura:</span> Témpera negra o similar para el fondo, que ayuda a resaltar la imagen.</li>
+                <li><span class="highlight">Fuente de luz:</span> Un dispositivo celular.</li>
+            </ul>
+            
+            <h4>Pasos para la Construcción</h4>
+            <ol>
+                <li><span class="highlight">Preparar la Base:</span> Configura una estructura estable para sostener el holograma.</li>
+                <li><span class="highlight">Pintar el Fondo:</span> Utiliza un color oscuro para mejorar el contraste visual.</li>
+                <li><span class="highlight">Colocar el Espejo:</span> Fija el espejo en un ángulo adecuado para reflejar la imagen.</li>
+                <li><span class="highlight">Proyectar la Imagen:</span> Se uso dispositivo celular y videos diseñados para hologramas (Informática).</li>
+            </ol>
+            
+            <h3>Resultados</h3>
+            <p>El holograma resultante parece flotar en el aire, logrando un efecto visual impactante gracias a la combinación de los elementos utilizados.</p>
+        </section>
+    </div>
+    
+    <footer>
+        <p>© 2023 Documentación del Asistente Virtual "Mari"</p>
+        <p>Universidad de Panamá - Extensión de Arraiján</p>
+    </footer>
+</body>
+</html>
